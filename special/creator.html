@@ -62,7 +62,18 @@ main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .note{color:var(--sub);font-size:14px;margin-top:14px}
 @media(max-width:700px){.hero,.grid,.opts{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.rhead{grid-template-columns:minmax(0,1fr)}.rhead .ico{width:84px;height:84px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.maker{margin-top:18px}
+.maker p{margin:0 0 10px}
+.maker .note{margin-top:12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:10px 18px;min-height:48px;font-size:18px}
+.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.made{background:var(--nv);color:#fff;border-radius:22px;padding:18px 22px;text-align:center;font-family:Jua,sans-serif;font-size:clamp(30px,6vw,48px);line-height:1.2;min-height:92px;display:grid;place-items:center}
+:root[data-theme=dark] .made{background:#0b2d55}
+.made small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:16px;color:#ffd3ae}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s ease-out both}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -106,32 +117,37 @@ main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
 <div class="box"><h3>어울리는 로고송 분위기</h3><p id="rsong"></p></div>
 <div class="box"><h3>나의 강점</h3><p id="rgood"></p></div>
 </div>
+<div class="box maker"><h3>내 채널 이름 만들기</h3>
+<p>① 좋아하는 것을 하나 눌러요.</p><div class="chips" id="words"></div>
+<p>② 뒤에 붙일 말을 골라요.</p><div class="chips" id="tails"></div>
+<div class="made" id="made"><span><small>내 채널 이름</small><span id="madename">낱말을 눌러 보세요</span></span></div>
+<p class="note">진짜 이름·학교·사는 곳은 넣지 않아요. 여기서 만든 이름은 저장되지 않고, 설계도에 옮겨 쓰면 돼요.</p></div>
 <div class="box score"><h3>내 점수 한눈에 보기</h3><div id="rscore"></div></div>
 <div class="promise"><b>크리에이터 약속</b> · 채널 이름에 진짜 이름·학교는 넣지 않기 · 사는 곳·집 안·위험한 행동은 찍지 않기 · 남의 노래와 캐릭터는 허락 없이 쓰지 않기 · AI로 만든 것은 AI로 만들었다고 표시하기</div>
 <div class="acts"><button class="go" id="copy">결과 복사하기</button><button class="ghost" id="again">다시 하기</button></div>
-<p class="note" id="copied">복사한 결과는 줌 채팅에 붙여 넣어 친구들과 나눠요. 이 유형은 재미로 보는 결과예요.</p>
+<p class="note" id="copied">복사한 결과(유형·채널 이름·첫 영상·로고송 분위기)는 줌 채팅에 붙여 넣어 친구들과 나눠요. 이 유형은 재미로 보는 결과예요.</p>
 </section>
 </main>
 <script>
 {
 const T={
-ex:{n:'세상 탐험가',c:'#2E8B57',d:'동물과 자연, 세계 곳곳을 자료로 탐구해 소개하는 크리에이터',f:'좋아하는 것 + 탐험대',e:'예) 동물 탐험대 · 공룡 탐험대',i:['선생님이 준 박물관 자료로 떠나는 탐험','내가 좋아하는 동물 TOP 3','지도 그림으로 떠나는 상상 여행'],s:'밝고 모험 가득한 행진곡 느낌, 북과 박수',g:'호기심 · 관찰력 · 새로운 것에 도전하는 용기'},
-sc:{n:'지식 박사',c:'#3366CC',d:'궁금한 것을 실험하고 쉽게 설명해 주는 크리에이터',f:'좋아하는 것 + 연구소',e:'예) 우주 연구소 · 곤충 연구소',i:['“이건 무엇일까?” 책상 위 사물 퀴즈','“왜 그럴까?” 질문 하나 풀기','1분 만에 알려 주는 신기한 사실'],s:'통통 튀는 전자음, 똑똑한 느낌의 빠른 노래',g:'질문하는 힘 · 차근차근 설명하는 힘'},
-en:{n:'웃음 엔터테이너',c:'#E4572E',d:'노래·춤·재미있는 상황극으로 모두를 웃게 하는 크리에이터',f:'좋아하는 것 + TV',e:'예) 깔깔 TV · 댄스 TV',i:['책상 위 사물 맞히기 퀴즈 쇼','종이 인형으로 하는 웃긴 상황극','말놀이 끝말잇기 쇼'],s:'아주 빠르고 신나는 K팝, 다 같이 외치는 후렴',g:'무대 체질 · 분위기를 밝게 만드는 힘'},
-ar:{n:'반짝 아티스트',c:'#B05FD0',d:'그림·만들기·꾸미기로 나만의 작품을 보여 주는 크리에이터',f:'좋아하는 것 + 공방',e:'예) 종이 공방 · 반짝 그림 공방',i:['10분 그림 그리기 과정','종이 상자로 소품 만들기','종이접기 캐릭터 만들기'],s:'잔잔하고 따뜻한 피아노와 실로폰',g:'상상력 · 손끝 솜씨 · 색을 고르는 감각'},
-gm:{n:'게임 전략가',c:'#1F9AA8',d:'게임과 놀이의 규칙을 분석하고 꿀팁을 나누는 크리에이터',f:'좋아하는 것 + 작전실',e:'예) 보드게임 작전실 · 퍼즐 작전실',i:['보드게임 규칙 쉽게 알려 주기','내가 만든 새 놀이 소개','퍼즐 푸는 나만의 비법'],s:'두근두근 게임 음악, 8비트 소리',g:'전략을 세우는 힘 · 끝까지 해내는 끈기'},
-ck:{n:'꼬마 셰프',c:'#D99A00',d:'상상 요리와 음식 이야기를 종이 소품으로 보여 주는 크리에이터',f:'좋아하는 것 + 주방',e:'예) 꼬마 주방 · 간식 주방',i:['종이로 만드는 상상 메뉴판','점토·종이 음식 모형 만들기','내가 지은 상상 레시피 소개'],s:'경쾌한 기타와 휘파람, 보글보글 효과음',g:'정성 · 다른 사람을 기쁘게 하는 마음'}
+ex:{t:'탐험대',w:['동물', '공룡', '바다', '우주', '숲속', '곤충', '세계', '지도'],n:'세상 탐험가',c:'#2E8B57',d:'동물과 자연, 세계 곳곳을 자료로 탐구해 소개하는 크리에이터',f:'좋아하는 것 + 탐험대',e:'예) 동물 탐험대 · 공룡 탐험대',i:['선생님이 준 박물관 자료로 떠나는 탐험','내가 좋아하는 동물 TOP 3','지도 그림으로 떠나는 상상 여행'],s:'밝고 모험 가득한 행진곡 느낌, 북과 박수',g:'호기심 · 관찰력 · 새로운 것에 도전하는 용기'},
+sc:{t:'연구소',w:['우주', '곤충', '로봇', '날씨', '공룡', '숫자', '자석', '별'],n:'지식 박사',c:'#3366CC',d:'궁금한 것을 실험하고 쉽게 설명해 주는 크리에이터',f:'좋아하는 것 + 연구소',e:'예) 우주 연구소 · 곤충 연구소',i:['“이건 무엇일까?” 책상 위 사물 퀴즈','“왜 그럴까?” 질문 하나 풀기','1분 만에 알려 주는 신기한 사실'],s:'통통 튀는 전자음, 똑똑한 느낌의 빠른 노래',g:'질문하는 힘 · 차근차근 설명하는 힘'},
+en:{t:'TV',w:['깔깔', '댄스', '노래', '퀴즈', '마술', '상황극', '말놀이', '반짝'],n:'웃음 엔터테이너',c:'#E4572E',d:'노래·춤·재미있는 상황극으로 모두를 웃게 하는 크리에이터',f:'좋아하는 것 + TV',e:'예) 깔깔 TV · 댄스 TV',i:['책상 위 사물 맞히기 퀴즈 쇼','종이 인형으로 하는 웃긴 상황극','말놀이 끝말잇기 쇼'],s:'아주 빠르고 신나는 K팝, 다 같이 외치는 후렴',g:'무대 체질 · 분위기를 밝게 만드는 힘'},
+ar:{t:'공방',w:['종이', '그림', '색종이', '클레이', '반짝', '캐릭터', '스티커', '만화'],n:'반짝 아티스트',c:'#B05FD0',d:'그림·만들기·꾸미기로 나만의 작품을 보여 주는 크리에이터',f:'좋아하는 것 + 공방',e:'예) 종이 공방 · 반짝 그림 공방',i:['10분 그림 그리기 과정','종이 상자로 소품 만들기','종이접기 캐릭터 만들기'],s:'잔잔하고 따뜻한 피아노와 실로폰',g:'상상력 · 손끝 솜씨 · 색을 고르는 감각'},
+gm:{t:'작전실',w:['보드게임', '퍼즐', '블록', '큐브', '미로', '카드놀이', '숨은그림', '끝말잇기'],n:'게임 전략가',c:'#1F9AA8',d:'게임과 놀이의 규칙을 분석하고 꿀팁을 나누는 크리에이터',f:'좋아하는 것 + 작전실',e:'예) 보드게임 작전실 · 퍼즐 작전실',i:['보드게임 규칙 쉽게 알려 주기','내가 만든 새 놀이 소개','퍼즐 푸는 나만의 비법'],s:'두근두근 게임 음악, 8비트 소리',g:'전략을 세우는 힘 · 끝까지 해내는 끈기'},
+ck:{t:'주방',w:['꼬마', '간식', '과일', '쿠키', '도시락', '상상', '달콤', '알록달록'],n:'꼬마 셰프',c:'#D99A00',d:'상상 요리와 음식 이야기를 종이 소품으로 보여 주는 크리에이터',f:'좋아하는 것 + 주방',e:'예) 꼬마 주방 · 간식 주방',i:['종이로 만드는 상상 메뉴판','점토·종이 음식 모형 만들기','내가 지은 상상 레시피 소개'],s:'경쾌한 기타와 휘파람, 보글보글 효과음',g:'정성 · 다른 사람을 기쁘게 하는 마음'}
 };
 const K=Object.keys(T);
 const Q=[
 ['쉬는 날 가장 하고 싶은 일은?',[['밖에 나가 새로운 곳 구경','ex'],['궁금한 것 찾아보고 실험','sc'],['친구들과 노래하고 춤추기','en'],['그림 그리고 만들기','ar']]],
 ['유튜브에서 자주 보는 영상은?',[['게임·놀이 꿀팁','gm'],['요리·먹방','ck'],['동물·자연·여행','ex'],['웃긴 상황극','en']]],
 ['선물로 받고 싶은 것은?',[['과학 실험 세트','sc'],['색연필 100색','ar'],['새 보드게임','gm'],['나만의 앞치마','ck']]],
-['친구들이 나에게 자주 하는 말은?',[['“너 정말 웃겨!”','en'],['“어떻게 그걸 알아?”','sc'],['“이거 네가 만들었어?”','ar'],['“같이 놀자, 규칙 알려 줘!”','gm']]],
-['모둠 활동에서 내가 맡고 싶은 역할은?',[['발표하는 사람','en'],['자료 찾는 사람','sc'],['꾸미는 사람','ar'],['계획 세우는 사람','gm']]],
+['친구들이 나에게 자주 하는 말은?',[['“너 정말 웃겨!”','en'],['“거기 어땠어? 또 얘기해 줘!”','ex'],['“이거 네가 만들었어?”','ar'],['“같이 놀자, 규칙 알려 줘!”','gm']]],
+['모둠 활동에서 내가 맡고 싶은 역할은?',[['직접 가서 살펴보는 사람','ex'],['자료 찾는 사람','sc'],['꾸미는 사람','ar'],['계획 세우는 사람','gm']]],
 ['학교 체험학습으로 가고 싶은 곳은?',[['동물원·숲 속 캠프','ex'],['과학관','sc'],['쿠킹 클래스','ck'],['놀이공원','en']]],
 ['내 채널 첫 영상의 배경으로 어울리는 곳은?',[['넓은 바다와 산','ex'],['알록달록 작업실','ar'],['종이 음식 모형이 놓인 책상','ck'],['게임판이 펼쳐진 책상','gm']]],
-['구독자에게 가장 주고 싶은 것은?',[['새로운 지식','sc'],['큰 웃음','en'],['따뜻한 위로와 감동','ar'],['맛있는 행복','ck']]]
+['구독자에게 가장 주고 싶은 것은?',[['새로운 지식','sc'],['큰 웃음','en'],['이기는 꿀팁','gm'],['맛있는 행복','ck']]]
 ];
 const IC={ex:'<path d="M36 6l10 22 24 4-18 16 5 24-21-12-21 12 5-24L2 32l24-4z" fill="#fff"/>',sc:'<path d="M28 8h16v18l16 30a6 6 0 01-5 8H17a6 6 0 01-5-8l16-30z" fill="#fff"/><path d="M24 8h24" stroke="#fff" stroke-width="5"/>',en:'<circle cx="36" cy="36" r="30" fill="#fff"/><path d="M20 40q16 18 32 0" stroke="#F58220" stroke-width="5" fill="none"/><circle cx="26" cy="28" r="4" fill="#F58220"/><circle cx="46" cy="28" r="4" fill="#F58220"/>',ar:'<path d="M14 58l30-30 8 8-30 30H14z" fill="#fff"/><path d="M48 24l6-6a5 5 0 017 7l-6 6z" fill="#fff"/>',gm:'<rect x="6" y="20" width="60" height="34" rx="16" fill="#fff"/><path d="M20 30v14M13 37h14" stroke="#F58220" stroke-width="5"/><circle cx="50" cy="33" r="4" fill="#F58220"/><circle cx="56" cy="42" r="4" fill="#F58220"/>',ck:'<path d="M12 36h48v8a18 18 0 01-18 18H30a18 18 0 01-18-18z" fill="#fff"/><path d="M26 28c-4-6 4-10 0-18M36 28c-4-6 4-10 0-18M46 28c-4-6 4-10 0-18" stroke="#fff" stroke-width="4" fill="none"/>'};
 const $=id=>document.getElementById(id);
@@ -145,6 +161,14 @@ $('qt').textContent=q;
 $('opts').innerHTML=o.map((x,j)=>`<button class="opt" data-j="${j}"><span class="k">${'가나다라'[j]}</span><span>${x[0]}</span></button>`).join('');
 $('back').style.visibility=i?'visible':'hidden';
 };
+let mk={w:'',t:'',type:null};
+const made=()=>{
+const el=$('madename');
+el.textContent=mk.w?`${mk.w} ${mk.t}`:'낱말을 눌러 보세요';
+if(mk.w){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+const t=mk.type;
+$('copy').dataset.txt=`나의 크리에이터 유형: ${t.n}\n${mk.w?`내 채널 이름: ${mk.w} ${mk.t}`:`채널 이름 공식: ${t.f}`}\n첫 영상 아이디어: ${t.i[0]}\n로고송 분위기: ${t.s}`;
+};
 const result=()=>{
 const sc=Object.fromEntries(K.map(k=>[k,0]));
 ans.forEach((k,j)=>sc[k]+=1);
@@ -157,10 +181,16 @@ $('ridea').innerHTML=t.i.map(x=>`<li>${x}</li>`).join('');
 $('rsong').textContent=t.s;$('rgood').textContent=t.g;
 const mx=Math.max(...Object.values(sc),1);
 $('rscore').innerHTML=K.slice().sort((a,b)=>sc[b]-sc[a]).map(k=>`<div class="row${k===best?' me':''}"><span>${T[k].n}</span><span class="t"><i style="width:${sc[k]/mx*100}%"></i></span><span>${sc[k]}점</span></div>`).join('');
-$('copy').dataset.txt=`나의 크리에이터 유형: ${t.n}\n채널 이름 공식: ${t.f}\n첫 영상 아이디어: ${t.i[0]}`;
-$('copied').textContent='복사한 결과는 줌 채팅에 붙여 넣어 친구들과 나눠요. 이 유형은 재미로 보는 결과예요.';
+mk={w:'',t:t.t,type:t};
+$('words').innerHTML=t.w.map(x=>`<button class="chip" data-w="${x}" aria-pressed="false">${x}</button>`).join('');
+$('tails').innerHTML=K.map(k=>`<button class="chip" data-t="${T[k].t}" aria-pressed="${T[k].t===t.t}">${T[k].t}</button>`).join('');
+made();
+document.querySelector('.rhead .ico').classList.remove('pop');void document.querySelector('.rhead .ico').offsetWidth;document.querySelector('.rhead .ico').classList.add('pop');
+$('copied').textContent='복사한 결과(유형·채널 이름·첫 영상·로고송 분위기)는 줌 채팅에 붙여 넣어 친구들과 나눠요. 이 유형은 재미로 보는 결과예요.';
 show('result');
 };
+$('words').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mk.w=b.dataset.w;$('words').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));made()};
+$('tails').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mk.t=b.dataset.t;$('tails').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));made()};
 $('begin').onclick=()=>{i=0;ans=[];draw();show('quiz')};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=Q[i][1][+b.dataset.j][1];if(++i<Q.length)draw();else{ans.length=Q.length;result()}};
 $('back').onclick=()=>{if(i>0){i--;draw()}};

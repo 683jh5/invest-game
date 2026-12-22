@@ -73,6 +73,36 @@ main{max-width:1000px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .log li{background:var(--tint);border-radius:12px;padding:8px 14px;font-size:15px}
 .copied{color:var(--or);font-size:15px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s ease-out both}
+.toast{background:var(--nv);color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px;font-size:16px}
+.toast b{font-family:'Jua',sans-serif;font-weight:400;color:#FFD3AE;margin-right:6px}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:-6px 0 18px;font-size:15px}
+.gbar{height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;background:#2E8B57;border-radius:9px;transition:width .4s}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.goals .opt{text-align:center;padding:18px 12px}
+.goals .opt svg{width:84px;height:84px;display:block;margin:0 auto 6px}
+.goals .opt strong{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:22px}
+.goals .opt span{color:var(--soft);font-size:15px}
+@media(max-width:560px){.goals{grid-template-columns:minmax(0,1fr)}}
+.dayrow{display:flex;gap:16px;align-items:center;margin:12px 0 18px}
+.dayrow svg{width:76px;height:76px;flex:none}
+.dayrow .q{margin:0}
+.flip{display:grid;place-items:center;gap:14px;text-align:center;padding:8px 0 4px}
+.cardback{width:180px;height:230px;border-radius:22px;border:0;cursor:pointer;background:var(--nv);color:#fff;font-size:96px;box-shadow:0 6px 0 var(--line)}
+.cardfront{width:min(100%,420px);border-radius:22px;background:var(--tint);padding:22px}
+.cardfront h3{margin:0 0 6px;font-size:24px;color:var(--or)}
+.cardfront p{margin:0;font-size:19px}
+.cardfront .d{font-family:'Jua',sans-serif;font-size:30px;margin-top:8px}
+.stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.star{background:var(--tint);border-radius:18px;padding:12px;text-align:center}
+.star svg{width:60px;height:60px}
+.star b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:20px}
+.star small{display:block;font-size:14px;color:var(--soft)}
+.speak{background:var(--nv);color:#fff;border-radius:18px;padding:14px 18px;margin:18px 0 6px}
+.speak b{font-family:'Jua',sans-serif;font-weight:400;color:#FFD3AE;margin-right:8px}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.gbar i{transition:none}}
 </style>
 </head>
 <body>
@@ -92,10 +122,10 @@ main{max-width:1000px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 <script>
 {
 const T={
-S:{n:'저축 다람쥐형',s:'아껴 두고 모으기',c:'#C9741F',lead:'도토리를 차곡차곡 모으는 다람쥐처럼, 돈을 아껴 두는 편이에요.',good:'큰 목표를 끝까지 이루는 힘이 있어요.',care:'너무 아끼다가 꼭 필요한 곳에도 못 쓸 수 있어요.',tip:'모으기만 하지 말고 "어디에 쓸지" 목표도 함께 정해 봐요.',game:'게임 속 황금 주식도 잡아 보며 위험과 수익을 실험해 봐요.'},
+S:{n:'저축 다람쥐형',s:'아껴 두고 모으기',c:'#C9741F',lead:'도토리를 차곡차곡 모으는 다람쥐처럼, 돈을 아껴 두는 편이에요.',good:'큰 목표를 끝까지 이루는 힘이 있어요.',care:'너무 아끼다가 꼭 필요한 곳에도 못 쓸 수 있어요.',tip:'모으기만 하지 말고 "어디에 쓸지" 목표도 함께 정해 봐요.',game:'게임 속 목표 금액을 더 높게 바꿔서 도전해 봐요.'},
 P:{n:'계획 거북이형',s:'따져 보고 계획대로',c:'#2E8B57',lead:'천천히 따져 보고, 정한 계획대로 쓰는 편이에요.',good:'사고 나서 후회하는 일이 적어요.',care:'고민이 너무 길면 좋은 기회를 놓칠 수도 있어요.',tip:'고민 시간을 정해 두면 계획도 지키고 기회도 잡아요.',game:'목표 금액을 정하고, 몇 초 만에 모으는지 기록해 봐요.'},
 R:{n:'반짝 토끼형',s:'눈에 띄면 바로!',c:'#E0457B',lead:'눈에 띄면 바로! 빠르고 즐겁게 쓰는 편이에요.',good:'결정이 빠르고 새로운 경험을 즐겨요.',care:'충동구매로 용돈이 금방 사라질 수 있어요.',tip:'사기 전에 "하루만 기다리기" 규칙을 써 봐요.',game:'게임 속 선물 상자를 피하면 목표에 얼마나 빨리 가는지 봐요.'},
-H:{n:'나눔 곰형',s:'함께 쓰면 즐거워',c:'#8A5A3B',lead:'친구, 가족과 함께 쓰는 게 즐거운 편이에요.',good:'따뜻한 마음으로 좋은 관계를 만들어요.',care:'나를 위한 돈과 꼭 필요한 돈도 남겨 둬야 해요.',tip:'용돈을 쓰기 · 모으기 · 나누기 세 칸으로 나눠 봐요.',game:'경제 뉴스가 뜨면 내 돈에 어떤 일이 생기는지 친구에게 알려 줘요.'}
+H:{n:'나눔 곰형',s:'함께 쓰면 즐거워',c:'#8A5A3B',lead:'친구, 가족과 함께 쓰는 게 즐거운 편이에요.',good:'따뜻한 마음으로 좋은 관계를 만들어요.',care:'나를 위한 돈과 꼭 필요한 돈도 남겨 둬야 해요.',tip:'용돈을 쓰기 · 모으기 · 나누기 세 칸으로 나눠 봐요.',game:'내가 만든 게임을 친구에게 소개하고, 친구 게임에 칭찬 한 줄을 남겨요.'}
 };
 const ART={
 S:'<circle cx="60" cy="112" r="40" fill="#E9A35B"/><path d="M88 132c40 0 44-58 22-86-10-12-30-10-30 6 0 14 18 12 18 30 0 20-20 28-20 50z" fill="#C9741F"/><path d="M96 60c6 6 8 18 4 30" stroke="#E9A35B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="70" r="30" fill="#E9A35B"/><path d="M38 48l-4-18 16 12zM82 48l4-18-16 12z" fill="#C9741F"/><circle cx="50" cy="68" r="4" fill="#222"/><circle cx="70" cy="68" r="4" fill="#222"/><ellipse cx="60" cy="80" rx="5" ry="3.5" fill="#6B3E16"/><ellipse cx="60" cy="122" rx="20" ry="14" fill="#FBE3C4"/><ellipse cx="60" cy="112" rx="10" ry="12" fill="#8A5A2B"/><path d="M50 104q10-10 20 0z" fill="#5E3A17"/>',
@@ -130,11 +160,11 @@ function quiz(){
 }
 function result(){
  const c={S:0,P:0,R:0,H:0};ans.forEach(k=>c[k]++);
- const order=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+ const order=Object.keys(c).sort((a,b)=>c[b]-c[a]||ans.lastIndexOf(b)-ans.lastIndexOf(a));
  const k=order[0],k2=order[1],t=T[k];
  const second=c[k2]>0?`<p>두 번째로 가까운 유형: <b style="color:${T[k2].c}">${T[k2].n}</b></p>`:'';
  const msg=`나는 ${t.n}! 강점: ${t.good} 내 용돈 규칙: ${t.tip}`;
- p1.innerHTML=`<div class="box"><div class="res">${svg(k,220)}<div>
+ p1.innerHTML=`<div class="box"><div class="res"><div class="pop">${svg(k,220)}</div><div>
  <p class="qn jua">나의 소비 성향은</p><h2>${t.n}</h2><p class="lead">${t.lead}</p>${second}</div></div>
  <div class="two"><div><h3>이런 점이 좋아요</h3><p>${t.good}</p></div><div><h3>이런 점을 조심해요</h3><p>${t.care}</p></div>
  <div><h3>나의 용돈 규칙 추천</h3><p>${t.tip}</p></div><div><h3>메이크코드 게임에서는</h3><p>${t.game}</p></div></div>
@@ -147,60 +177,133 @@ function result(){
  $('#re').onclick=()=>{qi=0;ans=[];quiz();};
 }
 const W=10000;
+const GOALS=[
+['스티커 세트',3000,'<rect x="10" y="12" width="44" height="40" rx="8" fill="#FFD34D"/><path d="M32 20l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#F58220"/>'],
+['보드게임',5000,'<rect x="8" y="14" width="48" height="36" rx="6" fill="#2E8B57"/><circle cx="22" cy="32" r="7" fill="#fff"/><rect x="36" y="25" width="14" height="14" rx="3" fill="#FFD34D"/><circle cx="43" cy="32" r="2" fill="#043B73"/>'],
+['로봇 장난감',8000,'<rect x="18" y="20" width="28" height="24" rx="6" fill="#3366CC"/><circle cx="26" cy="31" r="4" fill="#fff"/><circle cx="38" cy="31" r="4" fill="#fff"/><rect x="26" y="46" width="12" height="8" fill="#F58220"/><path d="M32 20v-8" stroke="#F58220" stroke-width="4"/><circle cx="32" cy="10" r="4" fill="#FFD34D"/>']
+];
+const ICON=[
+'<rect x="14" y="8" width="36" height="48" rx="5" fill="#3366CC"/><rect x="20" y="16" width="24" height="5" rx="2" fill="#fff"/><path d="M20 30h24M20 38h24M20 46h16" stroke="#BFD7EA" stroke-width="3"/>',
+'<path d="M8 32c8-14 26-16 36-6l12-8v28l-12-8c-10 10-28 8-36-6z" fill="#E9A35B"/><circle cx="20" cy="29" r="3" fill="#6B3E16"/><path d="M28 24c4 5 4 11 0 16M36 24c4 5 4 11 0 16" stroke="#C9741F" stroke-width="3" fill="none"/>',
+'<rect x="10" y="14" width="30" height="40" rx="5" fill="#E0457B" transform="rotate(-10 25 34)"/><rect x="24" y="10" width="30" height="40" rx="5" fill="#043B73"/><path d="M39 20l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#FFD34D"/>',
+'<circle cx="22" cy="24" r="12" fill="#E0457B"/><circle cx="42" cy="24" r="12" fill="#2E8B57"/><circle cx="32" cy="42" r="12" fill="#FFD34D"/>',
+'<rect x="10" y="26" width="44" height="28" rx="4" fill="#F58220"/><rect x="8" y="18" width="48" height="10" rx="3" fill="#E0457B"/><rect x="28" y="18" width="8" height="36" fill="#FFD34D"/><path d="M32 18c-8-12-18-6-10 0zM32 18c8-12 18-6 10 0z" fill="#FFD34D"/>',
+'<circle cx="22" cy="20" r="11" fill="none" stroke="#5B6372" stroke-width="5"/><path d="M30 28l8 8" stroke="#5B6372" stroke-width="5"/><rect x="32" y="32" width="22" height="24" rx="6" fill="#2E8B57"/><circle cx="43" cy="44" r="5" fill="#fff"/>',
+'<rect x="8" y="26" width="48" height="26" rx="4" fill="#043B73"/><path d="M4 26l28-16 28 16z" fill="#F58220"/><rect x="16" y="32" width="6" height="16" fill="#fff"/><rect x="29" y="32" width="6" height="16" fill="#fff"/><rect x="42" y="32" width="6" height="16" fill="#fff"/>'
+];
+const ic=(p,l)=>`<svg viewBox="0 0 64 64" role="img" aria-label="${l}">${p}</svg>`;
 const D=[
 ['월','학교 준비물로 공책이 필요해요.',[['기본 공책 사기',1000,1,'필요'],['캐릭터 공책 사기',2500,3,'욕구'],['집에 남은 공책 찾아 쓰기',0,0,'아끼기']]],
-['화','하굣길에 붕어빵 냄새가 솔솔!',[['붕어빵 사 먹기',1000,2,'욕구'],['참고 저금통에 1,000원 넣기',-1,1,'저축',1000],['그냥 지나가기',0,0,'아끼기']]],
+['화','하굣길에 붕어빵 냄새가 솔솔!',[['붕어빵 사 먹기',1000,2,'욕구'],['참고 가상 은행에 1,000원 저축하기',-1,1,'저축',1000],['그냥 지나가기',0,0,'아끼기']]],
 ['수','새로 나온 카드팩이 3,000원이에요.',[['카드팩 사기',3000,3,'욕구'],['친구와 반씩 내서 같이 뜯기',1500,2,'나눔'],['이번 주는 참기',0,0,'아끼기']]],
 ['목','편의점 젤리가 "1+1"이에요.',[['1+1 젤리 사서 하나는 친구 주기',2000,3,'나눔'],['1개짜리만 사기',1000,1,'욕구'],['안 사기',0,0,'아끼기']]],
 ['금','내일은 친구 생일이에요.',[['선물 사기',3000,3,'나눔'],['손편지와 사탕 주기',500,2,'나눔'],['축하 인사만 하기',0,1,'아끼기']]],
 ['토','가족 나들이에서 기념품 가게를 봤어요.',[['열쇠고리 사기',2000,2,'욕구'],['기념사진만 찍기',0,1,'아끼기'],['동생 것까지 2개 사기',4000,3,'나눔']]],
-['일','일주일 마지막 날, 지갑에 남은 돈을 정리해요.',[['남은 돈 모두 저금통에',-2,1,'저축'],['남은 돈 절반만 저금통에',-3,1,'저축'],['다음 주를 위해 지갑에 두기',0,0,'아끼기']]]
+['일','일주일 마지막 날, 지갑에 남은 돈을 정리해요.',[['남은 돈 모두 가상 은행에 저축하기',-2,1,'저축'],['남은 돈 절반만 저축하기',-3,1,'저축'],['다음 주를 위해 지갑에 두기',0,0,'아끼기']]]
 ];
+const EV=[
+['심부름을 도와 용돈을 받았어요.',1000,0],
+['할머니가 용돈을 주셨어요.',2000,0],
+['준비물을 잃어버려 다시 샀어요.',-1000,0],
+['버스 카드를 두고 와서 버스비를 냈어요.',-500,0],
+['친구가 간식을 나눠 줬어요.',0,1],
+['주운 지갑의 주인을 찾아 줘서 칭찬을 받았어요.',0,2]
+];
+const EVDAY=[2,5];
+const won=n=>n.toLocaleString()+'원';
 let g;
-function gnew(){g={d:0,w:W,b:0,joy:0,log:[]};game();}
-function stat(){return `<div class="stat"><div><small>지갑</small><b>${g.w.toLocaleString()}원</b></div><div><small>저금통</small><b>${g.b.toLocaleString()}원</b></div><div><small>기쁨 점수</small><b>${g.joy}점</b></div></div>`;}
+function gnew(){
+ g=null;
+ p2.innerHTML=`<div class="box"><p class="qn jua">시작하기 전에</p><h2 class="q">일주일 뒤에 사고 싶은 것을 하나 골라요.</h2>
+ <div class="goals">${GOALS.map((x,i)=>`<button class="opt" id="goal${i}" data-i="${i}">${ic(x[2],x[0]+' 그림')}<strong>${x[0]}</strong><span>${won(x[1])}</span></button>`).join('')}</div>
+ <p class="note">용돈 10,000원으로 7일을 보내요. 일요일에 남은 돈(지갑 + 가상 은행)이 이 값과 같거나 많으면 목표 달성! 값이 비쌀수록 어려워요.</p></div>
+ <p class="note">게임 속 가격은 수업용 예시 숫자예요.</p>`;
+ p2.querySelectorAll('.goals .opt').forEach(b=>b.onclick=()=>gstart(+b.dataset.i));
+}
+function gstart(i){
+ const pool=EV.map((_,k)=>k);const ev=[];
+ for(let n=0;n<EVDAY.length;n++)ev.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ g={d:0,w:W,b:0,joy:0,log:[],ch:[],goal:GOALS[i],ev,evi:0,last:null};game();
+}
+function stat(it=0){
+ const have=g.w+g.b+it,pc=Math.min(100,Math.round(have/g.goal[1]*100));
+ return `<div class="stat"><div><small>지갑</small><b>${won(g.w)}</b></div><div><small>가상 은행</small><b>${won(g.b)}</b></div><div><small>기쁨 점수</small><b>${g.joy}점</b></div></div>
+ <div class="goal"><span>목표: ${g.goal[0]} ${won(g.goal[1])}</span><span class="gbar"><i style="width:${pc}%"></i></span><span>지금 ${won(have)}</span></div>`;
+}
+function toast(){
+ if(!g.last)return '';
+ const l=g.last;g.last=null;
+ return `<div class="toast pop"><b>${l[0]}</b>${l[1]}</div>`;
+}
 function game(){
  if(g.d>=D.length)return gend();
+ if(g.evi<EVDAY.length&&g.d===EVDAY[g.evi])return evcard();
  const [day,txt,o]=D[g.d];
- p2.innerHTML=`<div class="box">${stat()}<div class="prog">${D.map((_,i)=>`<i class="${i<=g.d?'on':''}"></i>`).join('')}</div>
- <span class="day">${day}요일</span><h2 class="q" style="margin-top:12px">${txt}</h2>
- <div class="opts">${o.map((x,i)=>{const cost=x[1]>0?x[1]:x[1]===-1?x[4]:0;const lack=cost>g.w;const sub=x[1]===-2?`${g.w.toLocaleString()}원 저금`:x[1]===-3?`${Math.floor(g.w/2/100)*100>0?(Math.floor(g.w/2/100)*100).toLocaleString():0}원 저금`:x[1]===-1?`${cost.toLocaleString()}원 저금`:cost?`${cost.toLocaleString()}원`:'0원';
+ p2.innerHTML=`<div class="box">${toast()}${stat()}<div class="prog">${D.map((_,i)=>`<i class="${i<=g.d?'on':''}"></i>`).join('')}</div>
+ <span class="day">${day}요일</span><div class="dayrow">${ic(ICON[g.d],day+'요일 그림')}<h2 class="q">${txt}</h2></div>
+ <div class="opts">${o.map((x,i)=>{const cost=x[1]>0?x[1]:x[1]===-1?x[4]:0;const lack=cost>g.w;const half=Math.floor(g.w/2/100)*100;const sub=x[1]===-2?`${won(g.w)} 저축`:x[1]===-3?`${won(half)} 저축`:x[1]===-1?`${won(cost)} 저축`:won(cost);
  return `<button class="opt" id="g${i}" data-i="${i}" ${lack?'disabled':''}><b>${'가나다'[i]}</b>${x[0]} <span class="tag">${sub}</span>${lack?' <span class="tag">돈이 모자라요</span>':''}</button>`}).join('')}</div>
  ${g.log.length?`<ul class="log">${g.log.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}</div>
  <p class="note">게임 속 가격은 수업용 예시 숫자예요.</p>`;
- p2.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ p2.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function evcard(){
+ const day=D[g.d][0];
+ p2.innerHTML=`<div class="box">${toast()}${stat()}<p class="qn jua">${day}요일 아침 · 깜짝 카드</p>
+ <div class="flip" id="flip"><button class="cardback jua" id="card" aria-label="깜짝 카드 뒤집기">?</button><p>카드를 눌러 뒤집어요. 좋은 일일까요, 아쉬운 일일까요?</p></div></div>`;
+ $('#card').onclick=()=>{
+  const e=EV[g.ev[g.evi]];let m=e[1];
+  if(m<0)m=-Math.min(g.w,-m);
+  g.w+=m;g.joy+=e[2];g.evi++;
+  const d=m>0?`지갑 +${won(m)}`:m<0?`지갑 −${won(-m)}`:`기쁨 +${e[2]}점`;
+  g.log.push(`${day} 아침 깜짝 카드: ${e[0]} (${d})`);
+  $('#flip').innerHTML=`<div class="cardfront pop"><h3>깜짝 카드</h3><p>${e[0]}</p><p class="d" style="color:${m<0?'#C0392B':'#2E8B57'}">${d}</p></div><button class="btn" id="evgo">${day}요일로 가기</button>`;
+  $('#evgo').onclick=game;
+ };
 }
 function pick(i){
- const [day,,o]=D[g.d];const x=o[i];let m=0;
- if(x[1]===-1){m=x[4];g.w-=m;g.b+=m;}
- else if(x[1]===-2){m=g.w;g.b+=m;g.w=0;}
- else if(x[1]===-3){m=Math.floor(g.w/2/100)*100;g.b+=m;g.w-=m;}
- else g.w-=x[1];
+ const [day,,o]=D[g.d];const x=o[i];let m=0,t;
+ if(x[1]===-1){m=x[4];g.w-=m;g.b+=m;t=`가상 은행 +${won(m)}`;}
+ else if(x[1]===-2){m=g.w;g.b+=m;g.w=0;t=`가상 은행 +${won(m)}`;}
+ else if(x[1]===-3){m=Math.floor(g.w/2/100)*100;g.b+=m;g.w-=m;t=`가상 은행 +${won(m)}`;}
+ else {g.w-=x[1];t=x[1]?`지갑 −${won(x[1])}`:'돈을 쓰지 않았어요';}
  g.joy+=x[2];
+ g.last=[`${day}요일`,`${x[0]} → ${t}${x[2]?` · 기쁨 +${x[2]}점`:''}`];
  g.log.push(`${day}: ${x[0]} (${x[3]})`);
- g.ch=(g.ch||[]).concat([[x,o.filter(y=>y!==x)]]);
+ g.ch.push([x,o.filter(y=>y!==x)]);
  g.d++;game();
 }
+const STAR='M30 4l8 17 18 2-13 13 4 19-17-10-17 10 4-19L2 23l18-2z';
 function gend(){
  const it=Math.round(g.b*0.1/10)*10;
  const tot=g.w+g.b+it;
- const cnt={};g.log.forEach(l=>{const t=l.match(/\((.+)\)$/)[1];cnt[t]=(cnt[t]||0)+1;});
+ const cnt={};g.ch.forEach(c=>{const t=c[0][3];cnt[t]=(cnt[t]||0)+1;});
+ const sJoy=g.joy>=10,sGoal=tot>=g.goal[1],sShare=(cnt['나눔']||0)>=2;
+ const n=sJoy+sGoal+sShare;
  let title,lead;
- if(g.joy>=12&&tot<3000){title='오늘을 즐긴 반짝 소비';lead='기쁨은 컸지만 남은 돈이 적어요. 다음 주에 갖고 싶은 게 생기면 어떻게 할까요?';}
- else if(g.joy<=6&&tot>=7000){title='꽉 잡은 저축 지갑';lead='돈은 많이 남았어요. 아낀 돈으로 무엇을 하고 싶은지 목표를 정해 봐요.';}
- else if((cnt['나눔']||0)>=3){title='마음을 나눈 일주일';lead='친구와 가족을 많이 챙겼어요. 나를 위한 돈도 남았는지 확인해 봐요.';}
- else {title='균형 잡힌 용돈 관리';lead='쓰기와 모으기를 골고루 했어요. 이 규칙을 다음 주에도 써 봐요.';}
+ if(n===3){title='용돈 관리 마스터';lead='즐기고, 모으고, 나누기까지 모두 해냈어요. 어떤 선택이 도움이 됐는지 떠올려 봐요.';}
+ else if(sGoal&&sJoy){title='즐기면서 모은 일주일';lead='기쁨도 챙기고 목표도 이뤘어요. 다음에는 누군가와 나누는 선택도 넣어 볼까요?';}
+ else if(sGoal&&sShare){title='모으고 나눈 일주일';lead='목표를 이루면서 주변도 챙겼어요. 나를 위한 작은 기쁨도 괜찮아요.';}
+ else if(sJoy&&sShare){title='마음껏 즐기고 나눈 일주일';lead='기쁨은 컸지만 목표에는 못 미쳤어요. 무엇을 줄이면 목표에 닿을까요?';}
+ else if(sGoal){title='꽉 잡은 저축 지갑';lead='목표를 이뤘어요. 아끼기만 하면 기쁨이 줄어드니 쓸 곳도 정해 봐요.';}
+ else if(sJoy){title='오늘을 즐긴 반짝 소비';lead='기쁨은 컸지만 목표에는 못 미쳤어요. 다음 주에 갖고 싶은 게 생기면 어떻게 할까요?';}
+ else if(sShare){title='마음을 나눈 일주일';lead='친구와 가족을 많이 챙겼어요. 나를 위한 돈도 남았는지 확인해 봐요.';}
+ else {title='다시 도전! 용돈 연습 중';lead='별을 하나도 못 모았어요. 무엇을 사고 무엇을 참을지 다시 골라 봐요.';}
+ const star=(on,name,why,i)=>`<div class="star pop" style="animation-delay:${i*.25}s"><svg viewBox="0 0 60 60" role="img" aria-label="${name} 별 ${on?'얻음':'못 얻음'}"><path d="${STAR}" fill="${on?'#FFC531':'none'}" stroke="${on?'#E0A400':'#B9C3D2'}" stroke-width="3" stroke-linejoin="round"/></svg><b>${name}</b><small>${why}</small></div>`;
  const big=g.ch.filter(c=>c[0][1]>=2000).slice(0,2);
  const opp=big.length?big.map(c=>`<li><b>고른 것</b> ${c[0][0]} · <b>포기한 것</b> ${c[1].map(y=>y[0]).join(', ')}</li>`).join(''):'<li>큰돈을 쓴 날이 없어요. 아낀 돈으로 무엇을 할 수 있을까요?</li>';
- p2.innerHTML=`<div class="box">${stat()}
- <p class="qn jua">일주일 결과</p><h2 class="q" style="color:var(--or);margin-bottom:6px">${title}</h2><p class="lead" style="font-size:19px">${lead}</p>
- <div class="two"><div><h3>저금통 이자 (10%, 예시 숫자)</h3><p>${g.b.toLocaleString()}원 + 이자 ${it.toLocaleString()}원 = ${(g.b+it).toLocaleString()}원</p></div>
- <div><h3>남은 돈 합계</h3><p>지갑 ${g.w.toLocaleString()}원 + 저금통 ${(g.b+it).toLocaleString()}원 = <b>${tot.toLocaleString()}원</b></p></div></div>
+ p2.innerHTML=`<div class="box">${stat(it)}
+ <p class="qn jua">일주일 결과 · 별 ${n}개</p><h2 class="q" style="color:var(--or);margin-bottom:6px">${title}</h2><p class="lead" style="font-size:19px">${lead}</p>
+ <div class="stars">${star(sJoy,'즐기기',`기쁨 ${g.joy}점 (10점부터)`,0)}${star(sGoal,'모으기',`${g.goal[0]} ${sGoal?'목표 달성':'까지 '+won(g.goal[1]-tot)+' 모자람'}`,1)}${star(sShare,'나누기',`나눔 ${cnt['나눔']||0}번 (2번부터)`,2)}</div>
+ <div class="two"><div><h3>가상 은행 저축 이자 (10%, 게임 속 예시)</h3><p>${won(g.b)} + 이자 ${won(it)} = ${won(g.b+it)}</p></div>
+ <div><h3>남은 돈 합계</h3><p>지갑 ${won(g.w)} + 가상 은행 ${won(g.b+it)} = <b>${won(tot)}</b></p></div></div>
  <h3 class="jua" style="margin:0 0 6px">기회비용: 고르면서 포기한 것</h3><ul class="log">${opp}</ul>
+ <div class="speak"><b>말해 보기</b>내가 포기한 것 중 가장 아까운 것은? 다시 한다면 어느 요일의 선택을 바꿀까요?</div>
  <h3 class="jua" style="margin:18px 0 6px">내 선택 모아 보기</h3>
  <div class="bars">${['필요','욕구','나눔','저축','아끼기'].map(x=>`<div class="bar"><span>${x}</span><span><i style="width:${(cnt[x]||0)/7*100}%"></i></span><span>${cnt[x]||0}번</span></div>`).join('')}</div>
+ <p class="note" style="margin-top:0">실제 저금통에는 이자가 붙지 않아요. 이자는 은행에 저축했을 때를 가정한 게임 속 예시예요.</p>
  <div class="row"><button class="btn" id="cp2">채팅에 올릴 말 복사</button><button class="btn ghost" id="again">다시 해 보기</button><span class="copied" id="cpm2"></span></div></div>`;
- const msg=`일주일 용돈 게임 결과: ${title} · 남은 돈 ${tot.toLocaleString()}원 · 기쁨 ${g.joy}점`;
+ const msg=`일주일 용돈 게임 결과: ${title} · 별 ${n}개 · 목표(${g.goal[0]}) ${sGoal?'달성':'미달성'} · 남은 돈 ${won(tot)} · 기쁨 ${g.joy}점`;
  $('#cp2').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#cpm2').textContent='복사했어요! 줌 채팅에 붙여 넣어요';}catch(e){$('#cpm2').textContent=msg;}};
  $('#again').onclick=gnew;
 }
