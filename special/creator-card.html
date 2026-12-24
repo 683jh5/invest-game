@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나는 어떤 유튜브 크리에이터? (설계 카드 검토판)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Gamja+Flower&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff7ef,#141a2a);--card:light-dark(#ffffff,#1e2740);--ink:light-dark(#14233f,#f3f5fa);--sub:light-dark(#4a5568,#b9c2d6);--or:#F58220;--nv:light-dark(#043B73,#8fb6e8);--line:light-dark(#f2d9c2,#2e3a58);--soft:light-dark(#ffe9d4,#2a2a3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -93,6 +93,13 @@ main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
 .recipe dt{color:var(--nv);font-weight:700}.recipe dd{margin:0}
 .mini{background:var(--nv);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-family:Jua,sans-serif;font-size:18px;min-height:46px}
 @media(prefers-reduced-motion:reduce){.nm{animation:none!important}}
+.own{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.own input{flex:1 1 220px;min-height:50px;border:3px solid var(--line);border-radius:14px;padding:8px 14px;font:inherit;font-size:19px;background:var(--card);color:var(--ink)}
+.own input:focus{outline:none;border-color:var(--or)}
+.picks{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.picks label{display:flex;gap:8px;align-items:center;font-size:17px}
+.picks input[type=color]{width:56px;height:44px;border:3px solid var(--line);border-radius:12px;padding:2px;background:var(--card);cursor:pointer}
+.chip.ft{font-size:20px}
 </style>
 </head>
 <body>
@@ -139,16 +146,20 @@ main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
 <div class="box maker"><h3>내 채널 이름 만들기</h3>
 <p>① 좋아하는 것을 하나 눌러요.</p><div class="chips" id="words"></div>
 <p>② 뒤에 붙일 말을 골라요.</p><div class="chips" id="tails"></div>
+<p>또는 <b>내가 직접 쓰기</b> (쓰면 위에서 고른 것보다 먼저 써요)</p><div class="own"><input id="ownname" maxlength="14" placeholder="예) 반짝반짝 별 연구소" aria-label="채널 이름 직접 쓰기"><button class="mini" id="ownclear" type="button">지우기</button></div>
 <div class="made" id="made"><span><small>내 채널 이름</small><span id="madename">낱말을 눌러 보세요</span></span></div>
-<p class="note">진짜 이름·학교·사는 곳은 넣지 않아요. 여기서 만든 이름은 저장되지 않고, 설계도에 옮겨 쓰면 돼요.</p></div>
+<p class="note">진짜 이름·학교·사는 곳은 넣지 않아요. 14글자까지 쓸 수 있고, 여기서 만든 이름은 저장되지 않아요.</p></div>
 <div class="box plan"><h3>내 영상 정하기</h3>
 <p>고른 것이 그대로 <b>로고송 프롬프트</b>와 <b>캔바 만들기 순서</b>가 돼요.</p>
 <h4>③ 로고송 분위기</h4><div class="chips" id="moods"></div>
 <h4>④ 노래에 넣을 소리</h4><div class="chips" id="sounds"></div>
 <h4>⑤ 후렴에서 크게 외칠 말</h4><div class="chips" id="shouts"></div>
 <h4>⑥ 캔바 배경 영상 검색어</h4><div class="chips" id="bgs"></div>
-<h4>⑦ 채널 이름 글자 색</h4><div class="chips" id="cols"></div>
-<h4>⑧ 채널 이름 움직임</h4><div class="chips" id="moves"></div>
+<h4>⑦ 채널 이름 색</h4><div class="chips" id="cols"></div>
+<div class="picks"><span>직접 고르기:</span><label>글자 <input type="color" id="fgc" value="#FFFFFF"></label><label>상자 <input type="color" id="bgc" value="#F58220"></label></div>
+<h4>⑧ 채널 이름 글꼴</h4><div class="chips" id="fonts"></div>
+<p class="note">여기 있는 글꼴은 맛보기예요. 캔바에는 훨씬 많은 글꼴이 있으니 [글꼴]에서 비슷한 느낌을 찾아보거나 마음에 드는 것을 골라요.</p>
+<h4>⑨ 채널 이름 움직임</h4><div class="chips" id="moves"></div>
 <div class="pv" id="pv" aria-label="내 영상 첫 장면 미리 보기"><span class="bgw" id="pvbg"></span><span class="nm" id="pvnm"></span><span class="ai">음악: AI로 만들었어요</span></div>
 <p class="note">미리 보기 화면이에요. 진짜 영상은 캔바에서 이 카드대로 만들어요.</p>
 </div>
@@ -198,10 +209,11 @@ $('opts').innerHTML=o.map((x,j)=>`<button class="opt" data-j="${j}"><span class=
 $('back').style.visibility=i?'visible':'hidden';
 };
 let mk={w:'',t:'',type:null};
-const made=()=>{
+const made=q=>{
 const el=$('madename');
-el.textContent=mk.w?`${mk.w} ${mk.t}`:'낱말을 눌러 보세요';
-if(mk.w){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+const own=($('ownname').value||'').trim();
+el.textContent=own||(mk.w?`${mk.w} ${mk.t}`:'낱말을 누르거나 직접 써 보세요');
+if((mk.w||own)&&!q){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
 const t=mk.type;
 if(pl.k)planDraw();
 };
@@ -210,28 +222,37 @@ const SO={ex:['박수','동물 울음소리','새소리','파도 소리'],sc:['�
 const BG={ex:['사파리 동물','바다 속','숲','지구'],sc:['우주','실험실','번개','로봇'],en:['무대 조명','풍선','색종이 파티','불꽃놀이'],ar:['물감','색종이','크레파스','알록달록 무늬'],gm:['보드게임','퍼즐','블록','미로'],ck:['과일','쿠키','요리','도시락']};
 const CO=[['흰 글자 + 주황 상자','#FFFFFF','#F58220'],['노란 글자 + 남색 상자','#FFD84D','#043B73'],['검은 글자 + 흰 상자','#111111','#FFFFFF'],['흰 글자 + 보라 상자','#FFFFFF','#7B4FC9']];
 const MV=['튕겨주기','스르르 나타나기','크게 커지기'];
+const FT=[['동글동글','Jua'],['굵고 힘찬','Black Han Sans'],['또박또박','Do Hyeon'],['손글씨','Gaegu'],['말랑말랑','Gamja Flower']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const hexName=h=>h.toUpperCase();
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
 let pl={};
-const nameNow=()=>mk.w?`${mk.w} ${mk.t}`:'[채널 이름]';
+const nameNow=()=>{const o=($('ownname').value||'').trim();return o?o:(mk.w?`${mk.w} ${mk.t}`:'[채널 이름]')};
 const shoutList=()=>{const n=nameNow();return [`${n}!`,`안녕, ${n}!`,`${n} 출발!`]};
-const chips=(id,list,sel,label)=>{$(id).innerHTML=list.map((x,j)=>`<button class="chip${label?' sw':''}" data-j="${j}" aria-pressed="${j===sel}">${label?label(x):x}</button>`).join('')};
+const chips=(id,list,sel,label)=>{$(id).innerHTML=list.map((x,j)=>`<button class="chip${label?' sw':''}" data-j="${j}" aria-pressed="${j===sel}">${label?label(x):esc(x)}</button>`).join('')};
 const planDraw=()=>{
 const t=mk.type,n=nameNow();
 chips('shouts',shoutList(),pl.sh);
-const mood=MO[pl.mo][1],snd=SO[pl.k][pl.so],sh=shoutList()[pl.sh],bg=BG[pl.k][pl.bg],co=CO[pl.co],mv=MV[pl.mv];
+const mood=MO[pl.mo][1],snd=SO[pl.k][pl.so],sh=shoutList()[pl.sh],bg=BG[pl.k][pl.bg],mv=MV[pl.mv],ft=FT[pl.ft];
+const co=pl.co>=0?CO[pl.co]:[`글자 ${hexName(pl.fg)} · 상자 ${hexName(pl.bgc)} (캔바 색 칸에 이 번호 입력)`,pl.fg,pl.bgc];
 const prompt=`${n} 채널의 오프닝 로고송을 만들어 줘. ${mood} 느낌의 노래로, ${jo(snd,'을','를')} 넣어 줘. 후렴에서 ‘${sh}’를 크게 외쳐 줘.`;
 $('rprompt').textContent=prompt;
-const rows=[['배경 영상',`[스톡 동영상]에서 ‘${bg}’ 검색 · 왕관 없는 영상`],['채널 이름 글자',`${n} · 크기 130 · ${co[0]}`],['움직임',`[애니메이션]에서 ${mv}`+(pl.mv?' (이름이 다르면 미리 보기로 비슷한 효과)':'')],['장면 길이','15초'],['로고송',`MP3 올리고 ‘${sh}’ 부분을 처음에`],['AI 표시','오른쪽 아래 ‘음악: AI로 만들었어요’']];
+const rows=[['배경 영상',`[스톡 동영상]에서 ‘${bg}’ 검색 · 왕관 없는 영상`],['채널 이름 글자',`${esc(n)} · 크기 130 · ${esc(co[0])}`],['글꼴',`${ft[0]} 느낌 (캔바 [글꼴]에서 비슷한 것 또는 마음에 드는 것)`],['움직임',`[애니메이션]에서 ${mv}`+(pl.mv?' (이름이 다르면 미리 보기로 비슷한 효과)':'')],['장면 길이','15초'],['로고송',`MP3 올리고 ‘${esc(sh)}’ 부분을 처음에`],['AI 표시','오른쪽 아래 ‘음악: AI로 만들었어요’']];
 $('rcanva').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
-$('pvbg').textContent='배경: '+bg;const nm=$('pvnm');nm.textContent=n;nm.style.color=co[1];nm.style.background=co[2];nm.className='nm';void nm.offsetWidth;nm.className='nm m'+pl.mv;
+$('pvbg').textContent='배경: '+bg;const nm=$('pvnm');nm.textContent=n;nm.style.color=co[1];nm.style.background=co[2];nm.style.fontFamily=`'${ft[1]}',Jua,sans-serif`;nm.className='nm';void nm.offsetWidth;nm.className='nm m'+pl.mv;
 pl.prompt=prompt;
-$('copy').dataset.txt=`나의 크리에이터 유형: ${t.n}\n내 채널 이름: ${n}\n[로고송 프롬프트] ${prompt}\n[캔바] 배경 ‘${bg}’ · 글자 ${co[0]} · 움직임 ${mv} · 15초 · AI 표시`;
+$('copy').dataset.txt=`나의 크리에이터 유형: ${t.n}\n내 채널 이름: ${n}\n[로고송 프롬프트] ${prompt}\n[캔바] 배경 ‘${bg}’ · 색 ${co[0]} · 글꼴 ${ft[0]} 느낌 · 움직임 ${mv} · 15초 · AI 표시`;
 };
-const planInit=k=>{pl={k,mo:K.indexOf(k),so:0,sh:0,bg:0,co:0,mv:0};
+const planInit=k=>{pl={k,mo:K.indexOf(k),so:0,sh:0,bg:0,co:0,mv:0,ft:0,fg:'#FFFFFF',bgc:'#F58220'};$('fgc').value=pl.fg;$('bgc').value=pl.bgc;
 chips('moods',MO.map(x=>x[1]),pl.mo);chips('sounds',SO[k],0);chips('bgs',BG[k],0);
-chips('cols',CO,0,x=>`<i style="color:${x[1]};background:${x[2]}">가</i>${x[0]}`);chips('moves',MV,0);planDraw()};
+chips('cols',CO,0,x=>`<i style="color:${x[1]};background:${x[2]}">가</i>${x[0]}`);chips('moves',MV,0);
+$('fonts').innerHTML=FT.map((x,j)=>`<button class="chip ft" data-j="${j}" aria-pressed="${j===0}" style="font-family:'${x[1]}',sans-serif">${x[0]}</button>`).join('');planDraw()};
 const pick=(id,key)=>{$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;pl[key]=+b.dataset.j;$(id).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));planDraw()}};
-pick('moods','mo');pick('sounds','so');pick('shouts','sh');pick('bgs','bg');pick('cols','co');pick('moves','mv');
+pick('moods','mo');pick('sounds','so');pick('shouts','sh');pick('bgs','bg');pick('cols','co');pick('moves','mv');pick('fonts','ft');
+const cpick=()=>{pl.co=-1;pl.fg=$('fgc').value;pl.bgc=$('bgc').value;$('cols').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));planDraw()};
+$('fgc').oninput=cpick;$('bgc').oninput=cpick;
+$('cols').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=CO[+b.dataset.j];$('fgc').value=c[1];$('bgc').value=c[2];});
+$('ownname').oninput=()=>made(1);$('ownclear').onclick=()=>{$('ownname').value='';made()};
 $('copyp').onclick=async()=>{try{await navigator.clipboard.writeText(pl.prompt);$('copyp').textContent='복사됐어요!'}catch(e){$('copyp').textContent='복사가 안 되면 보고 따라 써요'}setTimeout(()=>$('copyp').textContent='프롬프트만 복사',1800)};
 const result=()=>{
 const sc=Object.fromEntries(K.map(k=>[k,0]));
@@ -245,7 +266,7 @@ $('ridea').innerHTML=t.i.map(x=>`<li>${x}</li>`).join('');
 $('rsong').textContent=t.s;$('rgood').textContent=t.g;
 const mx=Math.max(...Object.values(sc),1);
 $('rscore').innerHTML=K.slice().sort((a,b)=>sc[b]-sc[a]).map(k=>`<div class="row${k===best?' me':''}"><span>${T[k].n}</span><span class="t"><i style="width:${sc[k]/mx*100}%"></i></span><span>${sc[k]}점</span></div>`).join('');
-mk={w:'',t:t.t,type:t};pl={};
+mk={w:'',t:t.t,type:t};pl={};$('ownname').value='';
 $('words').innerHTML=t.w.map(x=>`<button class="chip" data-w="${x}" aria-pressed="false">${x}</button>`).join('');
 $('tails').innerHTML=K.map(k=>`<button class="chip" data-t="${T[k].t}" aria-pressed="${T[k].t===t.t}">${T[k].t}</button>`).join('');
 made();planInit(best);
